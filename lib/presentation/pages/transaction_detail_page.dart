@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application_1/home_page.dart';
+import 'package:flutter_application_1/presentation/pages/home_page.dart';
 
 class TransactionDetailPage extends StatelessWidget {
   final IconData icon;
@@ -48,7 +48,7 @@ class TransactionDetailPage extends StatelessWidget {
               child: Column(
                 children: [
                   const SizedBox(height: 32),
-                  
+
                   // Icon Circle
                   Container(
                     width: 80,
@@ -64,7 +64,7 @@ class TransactionDetailPage extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 16),
-                  
+
                   // Title
                   Text(
                     title,
@@ -76,7 +76,7 @@ class TransactionDetailPage extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 32),
-                  
+
                   // Transaction Type Card
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -113,7 +113,7 @@ class TransactionDetailPage extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 16),
-                  
+
                   // Amount Card
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -150,7 +150,7 @@ class TransactionDetailPage extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 16),
-                  
+
                   // Transaction Date Card
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -190,7 +190,7 @@ class TransactionDetailPage extends StatelessWidget {
               ),
             ),
           ),
-          
+
           // Bottom Action Buttons
           Container(
             padding: const EdgeInsets.all(24),
@@ -240,7 +240,7 @@ class TransactionDetailPage extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 16),
-                
+
                 // Delete Button
                 Expanded(
                   child: ElevatedButton(

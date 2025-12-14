@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'presentation/pages/auth/register_page.dart'; // Import register page
-import 'home_page.dart'; // Import home page
+import 'presentation/pages/auth/register_page.dart';
+import 'presentation/pages/home_page.dart'; // Import home page
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();

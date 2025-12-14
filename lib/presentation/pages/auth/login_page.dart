@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../home_page.dart';  // Naik 3 level: auth -> pages -> presentation -> lib
+import '../home_page.dart';  // Naik 3 level: auth -> pages -> presentation -> lib
 import 'register_page.dart';  // File sejajar di folder yang sama
 
 class LoginPage extends StatefulWidget {

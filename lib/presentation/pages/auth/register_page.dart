@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../home_page.dart'; // Import home page
+import '../home_page.dart'; // Import home page
 
 class RegisterPage extends StatefulWidget {
   const RegisterPage({super.key});
