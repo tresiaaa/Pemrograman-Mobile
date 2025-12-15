@@ -1,13 +1,21 @@
 import 'package:flutter/material.dart';
+<<<<<<< HEAD:lib/presentation/pages/transaction_detail_page.dart
 import 'package:flutter_application_1/presentation/pages/home_page.dart';
+=======
+import 'package:intl/intl.dart';
+import 'add_notes_page.dart';
+import 'services/firestore_service.dart';
+>>>>>>> 884947f104c694fe19806702c095e033c19d2ae9:lib/transaction_detail_page.dart
 
-class TransactionDetailPage extends StatelessWidget {
+class TransactionDetailPage extends StatefulWidget {
   final IconData icon;
   final Color color;
   final String title;
   final String amount;
   final bool isExpense;
   final String date;
+  final String? transactionId;
+  final String? note;
 
   const TransactionDetailPage({
     super.key,
@@ -17,10 +25,46 @@ class TransactionDetailPage extends StatelessWidget {
     required this.amount,
     required this.isExpense,
     required this.date,
+    this.transactionId,
+    this.note,
   });
 
   @override
+  State<TransactionDetailPage> createState() => _TransactionDetailPageState();
+}
+
+class _TransactionDetailPageState extends State<TransactionDetailPage> {
+  late String _currentTitle;
+  late String _currentAmount;
+  late IconData _currentIcon;
+  late String _currentDate;
+  late bool _currentIsExpense;
+  late String? _currentNote; // ✅ ADDED
+
+  @override
+  void initState() {
+    super.initState();
+    _currentTitle = widget.title;
+    _currentAmount = widget.amount;
+    _currentIcon = widget.icon;
+    _currentDate = widget.date;
+    _currentIsExpense = widget.isExpense;
+    _currentNote = widget.note; // ✅ ADDED
+  }
+
+  String _formatCurrency(double amount) {
+    final formatter = NumberFormat.currency(
+      locale: 'id_ID',
+      symbol: '',
+      decimalDigits: 0,
+    );
+    return formatter.format(amount);
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final FirestoreService firestoreService = FirestoreService();
+
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
@@ -28,7 +72,9 @@ class TransactionDetailPage extends StatelessWidget {
         elevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios, color: Colors.white),
-          onPressed: () => Navigator.pop(context),
+          onPressed: () {
+            Navigator.pop(context, true);
+          },
         ),
         title: const Text(
           'Transaction Details',
@@ -48,26 +94,34 @@ class TransactionDetailPage extends StatelessWidget {
               child: Column(
                 children: [
                   const SizedBox(height: 32),
+<<<<<<< HEAD:lib/presentation/pages/transaction_detail_page.dart
 
                   // Icon Circle
+=======
+                  
+>>>>>>> 884947f104c694fe19806702c095e033c19d2ae9:lib/transaction_detail_page.dart
                   Container(
                     width: 80,
                     height: 80,
                     decoration: BoxDecoration(
-                      color: color,
+                      color: widget.color,
                       shape: BoxShape.circle,
                     ),
                     child: Icon(
-                      icon,
+                      _currentIcon,
                       color: Colors.white,
                       size: 40,
                     ),
                   ),
                   const SizedBox(height: 16),
+<<<<<<< HEAD:lib/presentation/pages/transaction_detail_page.dart
 
                   // Title
+=======
+                  
+>>>>>>> 884947f104c694fe19806702c095e033c19d2ae9:lib/transaction_detail_page.dart
                   Text(
-                    title,
+                    _currentTitle,
                     style: const TextStyle(
                       fontFamily: 'Poppins',
                       fontSize: 24,
@@ -76,8 +130,12 @@ class TransactionDetailPage extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 32),
+<<<<<<< HEAD:lib/presentation/pages/transaction_detail_page.dart
 
                   // Transaction Type Card
+=======
+                  
+>>>>>>> 884947f104c694fe19806702c095e033c19d2ae9:lib/transaction_detail_page.dart
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 24),
                     child: Container(
@@ -100,7 +158,7 @@ class TransactionDetailPage extends StatelessWidget {
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            isExpense ? 'Expense' : 'Income',
+                            _currentIsExpense ? 'Expense' : 'Income',
                             style: const TextStyle(
                               fontFamily: 'Poppins',
                               fontSize: 18,
@@ -113,8 +171,12 @@ class TransactionDetailPage extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 16),
+<<<<<<< HEAD:lib/presentation/pages/transaction_detail_page.dart
 
                   // Amount Card
+=======
+                  
+>>>>>>> 884947f104c694fe19806702c095e033c19d2ae9:lib/transaction_detail_page.dart
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 24),
                     child: Container(
@@ -137,7 +199,7 @@ class TransactionDetailPage extends StatelessWidget {
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            amount,
+                            _currentAmount,
                             style: const TextStyle(
                               fontFamily: 'Poppins',
                               fontSize: 18,
@@ -150,8 +212,12 @@ class TransactionDetailPage extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 16),
+<<<<<<< HEAD:lib/presentation/pages/transaction_detail_page.dart
 
                   // Transaction Date Card
+=======
+                  
+>>>>>>> 884947f104c694fe19806702c095e033c19d2ae9:lib/transaction_detail_page.dart
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 24),
                     child: Container(
@@ -174,7 +240,7 @@ class TransactionDetailPage extends StatelessWidget {
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            date,
+                            _currentDate,
                             style: const TextStyle(
                               fontFamily: 'Poppins',
                               fontSize: 18,
@@ -186,12 +252,55 @@ class TransactionDetailPage extends StatelessWidget {
                       ),
                     ),
                   ),
+                  
+                  // ✅ ADDED: Note section (only show if note exists)
+                  if (_currentNote != null && _currentNote!.isNotEmpty) ...[
+                    const SizedBox(height: 16),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 24),
+                      child: Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.all(20),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFF0D47A1),
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Text(
+                              'Note',
+                              style: TextStyle(
+                                fontFamily: 'Poppins',
+                                fontSize: 14,
+                                color: Colors.white70,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              _currentNote!,
+                              style: const TextStyle(
+                                fontFamily: 'Poppins',
+                                fontSize: 18,
+                                fontWeight: FontWeight.w600,
+                                color: Colors.white,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
                 ],
               ),
             ),
           ),
+<<<<<<< HEAD:lib/presentation/pages/transaction_detail_page.dart
 
           // Bottom Action Buttons
+=======
+          
+>>>>>>> 884947f104c694fe19806702c095e033c19d2ae9:lib/transaction_detail_page.dart
           Container(
             padding: const EdgeInsets.all(24),
             decoration: BoxDecoration(
@@ -206,17 +315,67 @@ class TransactionDetailPage extends StatelessWidget {
             ),
             child: Row(
               children: [
-                // Edit Button
                 Expanded(
                   child: OutlinedButton(
-                    onPressed: () {
-                      // TODO: Implement edit functionality
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Edit functionality coming soon'),
-                          duration: Duration(seconds: 1),
+                    onPressed: () async {
+                      if (widget.transactionId == null || widget.transactionId!.isEmpty) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text('Cannot edit: Transaction ID missing'),
+                            backgroundColor: Colors.red,
+                          ),
+                        );
+                        return;
+                      }
+
+                      final result = await Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => AddNotesPage(
+                            isEditMode: true,
+                            initialCategory: _currentTitle,
+                            initialIcon: _currentIcon,
+                            initialAmount: _currentAmount.replaceAll(RegExp(r'[^0-9.]'), ''),
+                            initialTransactionType: _currentIsExpense ? 'expense' : 'income',
+                            initialDate: _currentDate,
+                            transactionId: widget.transactionId,
+                            initialNote: _currentNote, // ✅ ADDED: Pass current note
+                          ),
                         ),
                       );
+
+                      // ✅ FIXED: Update note juga
+                      if (result != null && result is Map<String, dynamic> && result['updated'] == true) {
+                        setState(() {
+                          _currentTitle = result['category'] ?? _currentTitle;
+                          _currentIcon = result['icon'] ?? _currentIcon;
+                          _currentDate = result['date'] ?? _currentDate;
+                          _currentIsExpense = result['type'] == 'expense';
+                          _currentNote = result['note']; // ✅ ADDED
+                          
+                          if (result.containsKey('formattedAmount')) {
+                            _currentAmount = result['formattedAmount'];
+                          } else {
+                            final amountValue = double.parse(result['amount'] ?? '0');
+                            if (_currentIsExpense) {
+                              _currentAmount = '-${_formatCurrency(amountValue)}';
+                            } else {
+                              _currentAmount = '+${_formatCurrency(amountValue)}';
+                            }
+                          }
+                        });
+                        
+                        if (mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text('✓ Transaction updated successfully!'),
+                              backgroundColor: Colors.green,
+                              behavior: SnackBarBehavior.floating,
+                              duration: Duration(seconds: 2),
+                            ),
+                          );
+                        }
+                      }
                     },
                     style: OutlinedButton.styleFrom(
                       padding: const EdgeInsets.symmetric(vertical: 16),
@@ -240,15 +399,18 @@ class TransactionDetailPage extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 16),
+<<<<<<< HEAD:lib/presentation/pages/transaction_detail_page.dart
 
                 // Delete Button
+=======
+                
+>>>>>>> 884947f104c694fe19806702c095e033c19d2ae9:lib/transaction_detail_page.dart
                 Expanded(
                   child: ElevatedButton(
                     onPressed: () {
-                      // Show delete confirmation dialog
                       showDialog(
                         context: context,
-                        builder: (BuildContext context) {
+                        builder: (BuildContext dialogContext) {
                           return AlertDialog(
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(16),
@@ -269,7 +431,7 @@ class TransactionDetailPage extends StatelessWidget {
                             actions: [
                               TextButton(
                                 onPressed: () {
-                                  Navigator.pop(context);
+                                  Navigator.pop(dialogContext);
                                 },
                                 child: const Text(
                                   'Cancel',
@@ -280,16 +442,42 @@ class TransactionDetailPage extends StatelessWidget {
                                 ),
                               ),
                               ElevatedButton(
-                                onPressed: () {
-                                  Navigator.pop(context); // Close dialog
-                                  Navigator.pop(context); // Go back to home
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    const SnackBar(
-                                      content: Text('Transaction deleted'),
-                                      duration: Duration(seconds: 2),
-                                      backgroundColor: Colors.red,
-                                    ),
-                                  );
+                                onPressed: () async {
+                                  if (widget.transactionId == null || widget.transactionId!.isEmpty) {
+                                    Navigator.pop(dialogContext);
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      const SnackBar(
+                                        content: Text('Cannot delete: Transaction ID missing'),
+                                        backgroundColor: Colors.red,
+                                      ),
+                                    );
+                                    return;
+                                  }
+
+                                  try {
+                                    await firestoreService.deleteTransaction(widget.transactionId!);
+                                    
+                                    if (context.mounted) {
+                                      Navigator.pop(dialogContext);
+                                      Navigator.pop(context, true);
+                                      
+                                      ScaffoldMessenger.of(context).showSnackBar(
+                                        const SnackBar(
+                                          content: Text('Transaction deleted'),
+                                          duration: Duration(seconds: 2),
+                                          backgroundColor: Colors.red,
+                                        ),
+                                      );
+                                    }
+                                  } catch (e) {
+                                    Navigator.pop(dialogContext);
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      SnackBar(
+                                        content: Text('Error deleting: $e'),
+                                        backgroundColor: Colors.red,
+                                      ),
+                                    );
+                                  }
                                 },
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: Colors.red,
