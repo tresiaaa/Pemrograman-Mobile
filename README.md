@@ -6,11 +6,11 @@ TemanFinansial adalah aplikasi pengelola keuangan pribadi yang praktis dan lengk
 
 ## 👥 Anggota Kelompok
 
-| No | Nama | NIM | Peran |
+| No | Nama | NIM |
 |:---:|:---|:---:|
-| 1 | [Maisyah Aulia] | [231401011] 
-| 2 | [Tresia Napitupulu] | [231401029]
-| 3 | [Virginia Simanungkalit] | [231401062] 
+| 1 | Maisyah Aulia | 231401011 |
+| 2 | Tresia Napitupulu | 231401029 |
+| 3 | Virginia Simanungkalit | 231401062 |
 
 ---
 
